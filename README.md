@@ -53,6 +53,23 @@ A visual AI playground. Drag, drop, connect and run nodes to build AI workflows 
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
+## Optional AgentPond tracing
+
+Tersa can export AI SDK traces to a private Vercel Blob store through AgentPond. Initialize the Vercel setup, create a private Blob store with its system environment variables enabled, and then set `AGENTPOND_ENABLED=true` in the environments where tracing should run:
+
+```bash
+npx agentpond@0.6.0 init --platform vercel
+```
+
+The telemetry settings explicitly record inputs and outputs. This can include prompts, messages, image URLs, and generated content. A private Blob store restricts access but does not redact these values; review the [Vercel AI SDK telemetry privacy controls](https://ai-sdk.dev/docs/ai-sdk-core/telemetry) before enabling tracing.
+
+To cache and inspect the resulting traces locally:
+
+```bash
+npx agentpond@0.6.0 sync
+npx agentpond@0.6.0 traces list --limit 10
+```
+
 ## Usage
 
 1. Add nodes to the canvas using the toolbar

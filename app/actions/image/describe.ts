@@ -20,6 +20,11 @@ export const describeAction = async (
 
     const { text } = await generateText({
       model: gateway("openai/gpt-5-nano"),
+      experimental_telemetry: {
+        isEnabled: process.env.AGENTPOND_ENABLED === "true",
+        recordInputs: true,
+        recordOutputs: true,
+      },
       messages: [
         {
           role: "user",

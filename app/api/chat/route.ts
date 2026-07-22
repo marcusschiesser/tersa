@@ -31,6 +31,11 @@ export const POST = async (req: Request) => {
 
   const result = streamText({
     model: enhancedModel,
+    experimental_telemetry: {
+      isEnabled: process.env.AGENTPOND_ENABLED === "true",
+      recordInputs: true,
+      recordOutputs: true,
+    },
     system: [
       "You are a helpful assistant that synthesizes an answer or content.",
       "The user will provide a collection of data from disparate sources.",
